@@ -1,0 +1,112 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — EmpregoMZ</title><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:#fff8ec;color:#17301f;padding:20px}
+main{max-width:900px;margin:auto}h1{color:#14532d}h2{color:#14532d;margin:26px 0 12px}
+.card{background:#fff;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 10px 30px #14532d12}
+label{font-weight:700;display:block;margin-top:14px}input,textarea{width:100%;padding:12px;border:1.5px solid #e7e5e4;border-radius:12px;margin-top:6px;font:inherit}
+.btn{background:linear-gradient(135deg,#16a34a,#65a30d);color:#fff;border:0;border-radius:999px;padding:13px 24px;font-weight:800;cursor:pointer;margin-top:16px}
+.btn.amber{background:linear-gradient(135deg,#f59e0b,#f97316)}.btn.small{padding:8px 16px;margin:6px 6px 0 0}
+.row{border-top:1px solid #f5f5f4;padding:12px 0}.muted{color:#78716c}
+img.prev{max-width:240px;border-radius:14px;margin-top:10px;display:block}
+</style></head><body><main>
+<h1>Admin EmpregoMZ</h1><p class="muted">Edite tudo do site. As alterações guardam neste aparelho até a base de dados ser ligada.</p>
+<div class="card"><h2>Marca e hero</h2>
+<label>Logo (nome)</label><input id="logo">
+<label>Selo do hero</label><input id="badge">
+<label>Título do hero</label><textarea id="heroTitle" rows="2"></textarea>
+<label>Subtítulo do hero</label><textarea id="heroSub" rows="3"></textarea>
+<label>Foto do hero (ficheiro)</label><input type="file" accept="image/*" onchange="fileTo(this,'heroImg')"><img class="prev" id="heroPrev">
+<label>Etiquetas de pesquisa (uma por linha)</label><textarea id="tags" rows="3"></textarea>
+<label>Estatísticas (número | texto, uma por linha)</label><textarea id="stats" rows="4"></textarea></div>
+
+<div class="card"><h2>Vagas</h2><div id="jobs"></div>
+<button class="btn amber" onclick="addJob()">+ Adicionar vaga</button></div>
+
+<div class="card"><h2>Empresas em destaque</h2><label>Nome | vagas abertas, uma por linha</label><textarea id="companies" rows="6"></textarea></div>
+<div class="card"><h2>Como funciona</h2><label>Título | texto, um passo por linha</label><textarea id="steps" rows="4"></textarea></div>
+<div class="card"><h2>Comunidade</h2><label>Membros</label><input id="members">
+<label>Vantagens (título | texto, uma por linha)</label><textarea id="perks" rows="4"></textarea></div>
+<div class="card"><h2>Categorias</h2><label>Nome | vagas, uma por linha</label><textarea id="cats" rows="8"></textarea></div>
+<div class="card"><h2>Testemunhos</h2><label>Nome | texto, um por linha</label><textarea id="testis" rows="4"></textarea></div>
+
+<div class="card"><h2>Contactos e pagamento</h2>
+<label>WhatsApp (com indicativo)</label><input id="whatsapp">
+<label>Facebook</label><input id="facebook">
+<label>Telefone</label><input id="phone"><label>Email</label><input id="email">
+<label>Morada</label><input id="address">
+<label>Taxa de publicação de vaga (MT, M-Pesa)</label><input id="fee" type="number">
+<button class="btn" onclick="save()">Guardar tudo</button> <span id="saved" class="muted"></span></div>
+
+<div class="card"><h2>Candidaturas</h2><div id="apps"></div></div>
+<div class="card"><h2>Publicações de vagas</h2><div id="pubs"></div></div>
+<div class="card"><h2>Clientes registados</h2><div id="clients"></div></div>
+<div class="card"><h2>Chat</h2><div id="chat"></div>
+<label>Responder no chat</label><input id="reply"><button class="btn small" onclick="replyChat()">Enviar resposta</button></div>
+<p style="margin-top:24px"><a href="index.html">← Ver o site</a></p>
+</main><script>
+const BASE={logo:"EmpregoMZ",badge:"#1 Plataforma de Emprego em Moçambique",heroTitle:"Encontre o emprego dos seus sonhos em Moçambique",
+heroSub:"Milhares de vagas das melhores empresas do país, alertas no WhatsApp e candidatura simples pelo telemóvel.",heroImg:"",
+tags:["Marketing","Vendas","TI","Administração","Atendimento"],
+stats:[["2.500+","Vagas ativas"],["850+","Empresas"],["45.000+","Candidatos"],["98%","Satisfação"]],
+jobs:[
+{t:"Gestor de Marketing Digital",c:"Vodacom",l:"Moçambique",tag:"Urgente",when:"há 2 dias",cat:"Marketing"},
+{t:"Desenvolvedor Full Stack",c:"mCel",l:"Remoto",tag:"Novo",when:"há 1 dia",cat:"Tecnologia"},
+{t:"Analista Financeiro Sénior",c:"Standard Bank",l:"Beira",tag:"",when:"há 3 dias",cat:"Finanças"},
+{t:"Engenheiro Civil",c:"Mota-Engil",l:"Nampula",tag:"Urgente",when:"há 1 dia",cat:"Construção"},
+{t:"Gestor de Recursos Humanos",c:"Coca-Cola SABCO",l:"Matola",tag:"Novo",when:"há 4 dias",cat:"Recursos Humanos"},
+{t:"Designer Gráfico",c:"Agência Criativa MZ",l:"Freelance",tag:"",when:"há 5 dias",cat:"Marketing"}],
+companies:[["Vodacom",45],["mCel",38],["Standard Bank",32],["Mota-Engil",28],["Coca-Cola",25],["LAM",18]],
+steps:[["Crie a sua conta","Registe-se grátis e monte o seu perfil profissional em minutos."],
+["Encontre a vaga certa","Pesquise por cargo, categoria ou localização e receba alertas."],
+["Candidate-se","Envie a candidatura pelo telemóvel e acompanhe as respostas."]],
+members:"45.000",perks:[["Alertas de vagas","Receba as vagas novas no WhatsApp assim que são publicadas."],
+["Networking","Conheça profissionais e empresas da sua área em todo o país."],
+["Dicas de carreira","Conselhos práticos para entrevistas, CV e crescimento profissional."]],
+cats:[["Tecnologia",342],["Marketing",256],["Finanças",198],["Saúde",167],["Educação",145],["Construção",234],["Vendas",289],["Recursos Humanos",112]],
+testis:[["Ana Mário","Encontrei o meu emprego em duas semanas. Os alertas no WhatsApp fizeram toda a diferença."],
+["Carlos Tembe","Candidatei-me pelo telemóvel, sem complicações, e fui chamado para entrevista na mesma semana."],
+["Lúcia Nhantumbo","A melhor plataforma de emprego do país. Vagas reais e empresas sérias."]],
+whatsapp:"258841234567",facebook:"https://facebook.com",phone:"+258 84 123 4567",email:"contacto@empregomz.co.mz",address:"Moçambique",fee:500};
+const DEF=JSON.parse(localStorage.getItem("empregomz_content")||"null")||{};
+let S=Object.assign({},BASE,DEF);
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lines=a=>(a||[]).map(x=>Array.isArray(x)?x.join(" | "):x).join("\n");
+const parseLines=v=>v.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>l.split("|").map(x=>x.trim()));
+function fill(){
+ ["logo","badge","heroTitle","heroSub","members","whatsapp","facebook","phone","email","address","fee"].forEach(k=>$(k).value=S[k]??"");
+ $("tags").value=(S.tags||[]).join("\n");$("stats").value=lines(S.stats);$("companies").value=lines(S.companies);
+ $("steps").value=lines(S.steps);$("perks").value=lines(S.perks);$("cats").value=lines(S.cats);$("testis").value=lines(S.testis);
+ if(S.heroImg)$("heroPrev").src=S.heroImg;drawJobs();drawLists();
+}
+function drawJobs(){$("jobs").innerHTML=(S.jobs||[]).map((j,i)=>`<div class="row"><b>Vaga ${i+1}</b>
+<label>Cargo</label><input value="${esc(j.t)}" onchange="S.jobs[${i}].t=this.value">
+<label>Empresa</label><input value="${esc(j.c)}" onchange="S.jobs[${i}].c=this.value">
+<label>Localização</label><input value="${esc(j.l)}" onchange="S.jobs[${i}].l=this.value">
+<label>Categoria</label><input value="${esc(j.cat)}" onchange="S.jobs[${i}].cat=this.value">
+<label>Selo (Urgente, Novo ou vazio)</label><input value="${esc(j.tag)}" onchange="S.jobs[${i}].tag=this.value">
+<label>Quando</label><input value="${esc(j.when)}" onchange="S.jobs[${i}].when=this.value">
+<button class="btn small amber" onclick="S.jobs.splice(${i},1);drawJobs()">Apagar vaga</button></div>`).join("")||'<p class="muted">Sem vagas.</p>'}
+function addJob(){S.jobs.push({t:"Nova vaga",c:"Empresa",l:"Moçambique",cat:"",tag:"Novo",when:"hoje"});drawJobs()}
+function fileTo(input,key){const f=input.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{S[key]=r.result;$("heroPrev").src=r.result};r.readAsDataURL(f)}
+function list(key,fmt){const a=JSON.parse(localStorage.getItem(key)||"[]");
+ return a.length?a.map(fmt).join(""):'<p class="muted">Ainda nada.</p>'}
+function drawLists(){
+ $("apps").innerHTML=list("empregomz_candidaturas",a=>`<div class="row"><b>${esc(a.nome)}</b> — ${esc(a.vaga)} (${esc(a.empresa)})<br><span class="muted">${esc(a.telefone)} · ${esc(a.estado||"Nova")} · ${esc(a.mensagem||"")}</span></div>`);
+ $("pubs").innerHTML=list("empregomz_publicacoes",a=>`<div class="row"><b>${esc(a.cargo)}</b> — ${esc(a.empresa)}<br><span class="muted">${esc(a.local)} · ${esc(a.categoria)} · ${esc(a.telefone)} · ${esc(a.estado)}</span></div>`);
+ $("clients").innerHTML=list("empregomz_clientes",a=>`<div class="row"><b>${esc(a.nome)}</b><br><span class="muted">${esc(a.telefone)} · ${esc(a.email||"")}</span></div>`);
+ $("chat").innerHTML=list("empregomz_chat",m=>`<div class="row"><b>${m.de==="loja"?"Loja":"Cliente"}:</b> ${esc(m.texto)}</div>`);
+}
+function replyChat(){const v=$("reply").value.trim();if(!v)return;
+ const a=JSON.parse(localStorage.getItem("empregomz_chat")||"[]");a.push({de:"loja",texto:v,data:new Date().toISOString()});
+ localStorage.setItem("empregomz_chat",JSON.stringify(a));$("reply").value="";drawLists()}
+function save(){
+ ["logo","badge","heroTitle","heroSub","members","whatsapp","facebook","phone","email","address"].forEach(k=>S[k]=$(k).value);
+ S.fee=Number($("fee").value)||0;S.tags=$("tags").value.split("\n").map(x=>x.trim()).filter(Boolean);
+ S.stats=parseLines($("stats").value);S.companies=parseLines($("companies").value).map(c=>[c[0],Number(c[1])||c[1]]);
+ S.steps=parseLines($("steps").value);S.perks=parseLines($("perks").value);
+ S.cats=parseLines($("cats").value).map(c=>[c[0],Number(c[1])||c[1]]);S.testis=parseLines($("testis").value);
+ localStorage.setItem("empregomz_content",JSON.stringify(S));$("saved").textContent="Guardado ✓ "+new Date().toLocaleTimeString();
+}
+fill();
+</script></body></html>

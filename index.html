@@ -1,0 +1,198 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EmpregoMZ — Encontre o emprego dos seus sonhos em Moçambique</title>
+<meta name="description" content="EmpregoMZ, a plataforma de emprego de Moçambique: vagas, empresas, categorias e comunidade.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:#fff8ec;color:#17301f}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#fffdf7;border-bottom:1px solid #f0e2c8;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:26px;color:#14532d}.logo b{color:#f59e0b}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:15px}nav a:hover{color:#65a30d}
+.hbtns{margin-left:auto;display:flex;gap:10px}.btn{background:linear-gradient(135deg,#16a34a,#65a30d);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800}
+.btn.amber{background:linear-gradient(135deg,#f59e0b,#f97316)}.btn.ghost{background:#fff;color:#14532d;border:2px solid #bbf7d0}
+.hero{background:linear-gradient(120deg,#fbbf24,#f97316);padding:56px 20px}
+.hero-in{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.badge{display:inline-block;background:#14532d;color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:18px 0;color:#1c1917}
+.sub{font-size:19px;line-height:1.5;color:#44403c;max-width:560px}
+.search{margin-top:26px;background:#fff;border-radius:18px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:0 16px 40px #0002}
+.search input{flex:1;min-width:150px;border:0;padding:13px;font-size:16px;outline:0}
+.tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.tag{background:#ffffffcc;border:0;border-radius:999px;padding:8px 15px;font-weight:700}
+.hero img{width:100%;height:460px;object-fit:cover;border-radius:28px;box-shadow:0 24px 50px #0003}
+.stats{max-width:1150px;margin:-34px auto 0;padding:0 20px;position:relative;z-index:2}
+.stats-in{background:#fff;border-radius:22px;box-shadow:0 16px 40px #0001;display:grid;grid-template-columns:repeat(4,1fr);padding:26px;text-align:center}
+.stats b{font-size:30px;color:#14532d;display:block}.stats span{color:#78716c}
+section{max-width:1150px;margin:auto;padding:64px 20px 8px}
+h2{font-size:clamp(28px,4.5vw,40px);color:#14532d}.lead{color:#57534e;margin:10px 0 28px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 30px #14532d12;border:1px solid #f5e9d0}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800;background:#fef3c7;color:#92400e}
+.pill.green{background:#dcfce7;color:#166534}.pill.red{background:#fee2e2;color:#991b1b}
+.card h3{font-size:21px;margin:14px 0 6px}.co{color:#65a30d;font-weight:800}.meta{color:#78716c;margin-top:12px;line-height:1.7}
+.card .btn{width:100%;margin-top:18px}
+.center{text-align:center;margin-top:32px}
+.comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:18px}
+.comp .card{text-align:center}.avatar{width:64px;height:64px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#14532d,#65a30d);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.num{width:52px;height:52px;border-radius:50%;background:#f59e0b;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900}
+.community{background:#14532d;color:#fff;border-radius:32px;padding:44px 30px;margin-top:64px}
+.community h2{color:#fff}.community .lead{color:#d9f99d}
+.cbtns{display:flex;gap:12px;flex-wrap:wrap}.cbtns a{padding:14px 24px;border-radius:999px;font-weight:800;background:#22c55e;color:#052e16}
+.cbtns a.fb{background:#fff;color:#14532d}
+.perks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:28px}
+.perk{background:#ffffff14;border-radius:18px;padding:20px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.cat{background:#fff;border-radius:20px;padding:22px;border:1px solid #f5e9d0;cursor:pointer;text-align:left;width:100%}
+.cat b{font-size:19px}.cat span{display:block;color:#78716c;margin-top:6px}
+.stars{color:#f59e0b;font-size:20px;letter-spacing:3px}
+.cta{background:linear-gradient(120deg,#14532d,#65a30d);color:#fff;border-radius:32px;padding:52px 30px;text-align:center;margin:64px auto;max-width:1110px}
+.cta h2{color:#fff}.cta p{margin:14px 0 26px;color:#ecfccb;font-size:18px}
+footer{background:#0c0a09;color:#d6d3d1;padding:56px 20px 30px}
+.foot{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px}
+footer h4{color:#fff;margin-bottom:14px}footer a,footer p{display:block;line-height:2}
+.copy{max-width:1150px;margin:36px auto 0;border-top:1px solid #292524;padding-top:20px;text-align:center}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 12px 30px #0004}
+.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:40;padding:16px}
+.modal.open{display:grid}.box{background:#fff;border-radius:24px;padding:28px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.box input,.box textarea,.box select{width:100%;padding:13px;border:1.5px solid #e7e5e4;border-radius:12px;margin:8px 0 14px;font:inherit}
+.box label{font-weight:700}.x{float:right;border:0;background:#f5f5f4;width:38px;height:38px;border-radius:50%;font-size:18px}
+.chatbox{position:fixed;right:18px;bottom:90px;z-index:35;width:min(340px,calc(100vw - 36px));background:#fff;border-radius:22px;box-shadow:0 20px 50px #0003;display:none;overflow:hidden}
+.chatbox.open{display:block}.chatbox header{background:#14532d;color:#fff}
+.msgs{height:240px;overflow:auto;padding:14px}.msg{background:#f0fdf4;border-radius:14px;padding:10px 13px;margin-bottom:10px}
+.chatrow{display:flex;gap:8px;padding:12px}.chatrow input{flex:1;padding:12px;border:1.5px solid #e7e5e4;border-radius:999px}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.hero img{height:320px}.stats-in{grid-template-columns:1fr 1fr;gap:18px}nav{display:none}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><a class="logo" id="logo" href="#">Emprego<b>MZ</b></a>
+<nav><a href="#inicio">Início</a><a href="#vagas">Vagas</a><a href="#empresas">Empresas</a><a href="#categorias">Categorias</a><a href="#como">Como Funciona</a><a href="#comunidade">Comunidade</a></nav>
+<div class="hbtns"><button class="btn ghost" onclick="openModal('entrar')">Entrar</button><button class="btn amber" onclick="openModal('publicar')">Publicar Vaga</button></div></header>
+
+<div class="hero" id="inicio"><div class="hero-in"><div>
+<span class="badge" id="badge">#1 Plataforma de Emprego em Moçambique</span>
+<h1 id="heroTitle">Encontre o emprego dos seus sonhos em Moçambique</h1>
+<p class="sub" id="heroSub">Milhares de vagas das melhores empresas do país, alertas no WhatsApp e candidatura simples pelo telemóvel.</p>
+<form class="search" onsubmit="return searchJobs(event)"><input id="q" placeholder="Cargo, palavra-chave ou empresa"><input id="loc" placeholder="Localização"><button class="btn" type="submit">Pesquisar</button></form>
+<div class="tags" id="tags"></div></div>
+<img id="heroImg" src="assets/hero.jpg" alt="Profissional a procurar emprego">
+</div></div>
+
+<div class="stats"><div class="stats-in" id="stats"></div></div>
+
+<section id="vagas"><h2>Vagas em Destaque</h2><p class="lead">Oportunidades recentes das empresas que estão a contratar agora.</p>
+<div class="grid" id="jobs"></div><div class="center"><button class="btn amber" onclick="showAll()">Ver Todas as Vagas</button></div></section>
+
+<section id="empresas"><h2>Empresas em Destaque</h2><p class="lead">As empresas com mais vagas abertas na plataforma.</p><div class="comp" id="companies"></div></section>
+
+<section id="como"><h2>Como Funciona</h2><p class="lead">Em três passos simples, da pesquisa à candidatura.</p><div class="steps" id="steps"></div></section>
+
+<section id="comunidade"><div class="community"><h2>Comunidade EmpregoMZ</h2>
+<p class="lead">Junte-se a mais de <b id="members">45.000</b> membros que recebem vagas todos os dias.</p>
+<div class="cbtns"><a id="waLink" href="#" target="_blank" rel="noopener">Entrar no WhatsApp</a><a class="fb" id="fbLink" href="#" target="_blank" rel="noopener">Seguir no Facebook</a></div>
+<div class="perks" id="perks"></div></div></section>
+
+<section id="categorias"><h2>Categorias</h2><p class="lead">Explore vagas por área de trabalho.</p><div class="cats" id="cats"></div></section>
+
+<section><h2>Quem já encontrou emprego</h2><p class="lead">Histórias de quem usou a EmpregoMZ.</p><div class="grid" id="testis"></div></section>
+
+<div class="cta"><h2>Pronto para começar?</h2><p>Crie a sua conta grátis ou publique a vaga da sua empresa hoje mesmo.</p>
+<div class="cbtns" style="justify-content:center"><button class="btn amber" onclick="openModal('entrar')">Criar Conta Grátis</button><button class="btn ghost" onclick="openModal('publicar')">Publicar Vaga</button></div></div>
+
+<footer><div class="foot">
+<div><a class="logo" href="#" style="color:#fff">Emprego<b>MZ</b></a><p>A plataforma de emprego de Moçambique, a ligar candidatos e empresas todos os dias.</p></div>
+<div><h4>Plataforma</h4><a href="#vagas">Vagas</a><a href="#empresas">Empresas</a><a href="#categorias">Categorias</a><a href="#como">Como Funciona</a></div>
+<div><h4>Comunidade</h4><a href="#comunidade">WhatsApp</a><a href="#comunidade">Facebook</a><a href="#comunidade">Alertas de vagas</a></div>
+<div><h4>Contactos</h4><p id="footAddr">Moçambique</p><p id="footPhone">+258 84 123 4567</p><p id="footMail">contacto@empregomz.co.mz</p></div>
+</div><div class="copy">© <span id="year"></span> EmpregoMZ. Todos os direitos reservados.</div></footer>
+
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+<button class="wa" style="right:88px;background:#14532d" onclick="toggleChat()" aria-label="Chat">💬</button>
+<div class="chatbox" id="chatbox"><header><b>Chat EmpregoMZ</b></header><div class="msgs" id="msgs"></div>
+<form class="chatrow" onsubmit="return sendChat(event)"><input id="chatInput" placeholder="Escreva a sua mensagem"><button class="btn" type="submit">Enviar</button></form></div>
+
+<div class="modal" id="modal"><div class="box"><button class="x" onclick="closeModal()">✕</button><div id="modalBody"></div></div></div>
+
+<script>
+const DEF={logo:"EmpregoMZ",badge:"#1 Plataforma de Emprego em Moçambique",heroTitle:"Encontre o emprego dos seus sonhos em Moçambique",
+heroSub:"Milhares de vagas das melhores empresas do país, alertas no WhatsApp e candidatura simples pelo telemóvel.",heroImg:"",
+tags:["Marketing","Vendas","TI","Administração","Atendimento"],
+stats:[["2.500+","Vagas ativas"],["850+","Empresas"],["45.000+","Candidatos"],["98%","Satisfação"]],
+jobs:[
+{t:"Gestor de Marketing Digital",c:"Vodacom",l:"Moçambique",tag:"Urgente",when:"há 2 dias",cat:"Marketing"},
+{t:"Desenvolvedor Full Stack",c:"mCel",l:"Remoto",tag:"Novo",when:"há 1 dia",cat:"Tecnologia"},
+{t:"Analista Financeiro Sénior",c:"Standard Bank",l:"Beira",tag:"",when:"há 3 dias",cat:"Finanças"},
+{t:"Engenheiro Civil",c:"Mota-Engil",l:"Nampula",tag:"Urgente",when:"há 1 dia",cat:"Construção"},
+{t:"Gestor de Recursos Humanos",c:"Coca-Cola SABCO",l:"Matola",tag:"Novo",when:"há 4 dias",cat:"Recursos Humanos"},
+{t:"Designer Gráfico",c:"Agência Criativa MZ",l:"Freelance",tag:"",when:"há 5 dias",cat:"Marketing"}],
+companies:[["Vodacom",45],["mCel",38],["Standard Bank",32],["Mota-Engil",28],["Coca-Cola",25],["LAM",18]],
+steps:[["Crie a sua conta","Registe-se grátis e monte o seu perfil profissional em minutos."],
+["Encontre a vaga certa","Pesquise por cargo, categoria ou localização e receba alertas."],
+["Candidate-se","Envie a candidatura pelo telemóvel e acompanhe as respostas."]],
+members:"45.000",perks:[["Alertas de vagas","Receba as vagas novas no WhatsApp assim que são publicadas."],
+["Networking","Conheça profissionais e empresas da sua área em todo o país."],
+["Dicas de carreira","Conselhos práticos para entrevistas, CV e crescimento profissional."]],
+cats:[["Tecnologia",342],["Marketing",256],["Finanças",198],["Saúde",167],["Educação",145],["Construção",234],["Vendas",289],["Recursos Humanos",112]],
+testis:[["Ana Mário","Encontrei o meu emprego em duas semanas. Os alertas no WhatsApp fizeram toda a diferença."],
+["Carlos Tembe","Candidatei-me pelo telemóvel, sem complicações, e fui chamado para entrevista na mesma semana."],
+["Lúcia Nhantumbo","A melhor plataforma de emprego do país. Vagas reais e empresas sérias."]],
+whatsapp:"258841234567",facebook:"https://facebook.com",phone:"+258 84 123 4567",email:"contacto@empregomz.co.mz",address:"Moçambique",fee:500};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("empregomz_content")||"{}"))}catch(e){S=DEF}
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let shown=6,filter={q:"",loc:"",cat:""};
+function render(){
+ $("logo").innerHTML=esc(S.logo).replace(/MZ$/,"<b>MZ</b>");$("badge").textContent=S.badge;$("heroTitle").textContent=S.heroTitle;$("heroSub").textContent=S.heroSub;
+ if(S.heroImg)$("heroImg").src=S.heroImg;
+ $("tags").innerHTML=S.tags.map(t=>`<button class="tag" onclick="tagSearch('${esc(t)}')">${esc(t)}</button>`).join("");
+ $("stats").innerHTML=S.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
+ const list=S.jobs.filter(j=>(!filter.q||(j.t+j.c+j.cat).toLowerCase().includes(filter.q))&&(!filter.loc||j.l.toLowerCase().includes(filter.loc))&&(!filter.cat||j.cat===filter.cat));
+ $("jobs").innerHTML=(list.length?list.slice(0,shown):[]).map(j=>`<article class="card">
+  ${j.tag?`<span class="pill ${j.tag==="Urgente"?"red":"green"}">${esc(j.tag)}</span>`:`<span class="pill">${esc(j.cat)}</span>`}
+  <h3>${esc(j.t)}</h3><div class="co">${esc(j.c)}</div>
+  <div class="meta">📍 ${esc(j.l)}<br>🕐 Publicada ${esc(j.when)}<br>🏷️ ${esc(j.cat)}</div>
+  <button class="btn" onclick="applyJob('${esc(j.t)}','${esc(j.c)}')">Candidatar-me</button></article>`).join("")
+  ||`<p class="lead">Sem vagas para esta pesquisa. Tente outra palavra.</p>`;
+ $("companies").innerHTML=S.companies.map(c=>`<div class="card"><div class="avatar">${esc(c[0][0])}</div><h3>${esc(c[0])}</h3><div class="meta">${esc(c[1])} vagas abertas</div></div>`).join("");
+ $("steps").innerHTML=S.steps.map((s,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${esc(s[0])}</h3><p class="meta">${esc(s[1])}</p></div>`).join("");
+ $("members").textContent=S.members;
+ $("perks").innerHTML=S.perks.map(p=>`<div class="perk"><h3>${esc(p[0])}</h3><p style="margin-top:8px;color:#d9f99d">${esc(p[1])}</p></div>`).join("");
+ $("cats").innerHTML=S.cats.map(c=>`<button class="cat" onclick="catSearch('${esc(c[0])}')"><b>${esc(c[0])}</b><span>${esc(c[1])} vagas</span></button>`).join("");
+ $("testis").innerHTML=S.testis.map(t=>`<div class="card"><div class="stars">★★★★★</div><p class="meta" style="font-size:16px;color:#44403c">“${esc(t[1])}”</p><h3>${esc(t[0])}</h3></div>`).join("");
+ const wa="https://wa.me/"+String(S.whatsapp).replace(/\D/g,"");
+ $("waLink").href=wa;$("waFloat").href=wa;$("fbLink").href=S.facebook;
+ $("footAddr").textContent=S.address;$("footPhone").textContent=S.phone;$("footMail").textContent=S.email;
+ $("year").textContent=new Date().getFullYear();
+}
+function searchJobs(e){e.preventDefault();filter={q:$("q").value.toLowerCase(),loc:$("loc").value.toLowerCase(),cat:""};shown=99;render();$("vagas").scrollIntoView({behavior:"smooth"});return false}
+function tagSearch(t){$("q").value=t;filter={q:t.toLowerCase(),loc:"",cat:""};shown=99;render();$("vagas").scrollIntoView({behavior:"smooth"})}
+function catSearch(c){filter={q:"",loc:"",cat:c};shown=99;render();$("vagas").scrollIntoView({behavior:"smooth"})}
+function showAll(){filter={q:"",loc:"",cat:""};shown=99;render()}
+function saveLocal(key,item){const a=JSON.parse(localStorage.getItem(key)||"[]");a.push(item);localStorage.setItem(key,JSON.stringify(a))}
+function openModal(kind){
+ if(kind==="entrar")$("modalBody").innerHTML=`<h2>Criar conta grátis</h2><p class="lead">Registe-se para se candidatar às vagas.</p>
+ <form onsubmit="return register(event)"><label>Nome completo</label><input id="rName" required><label>Telefone / WhatsApp</label><input id="rPhone" required><label>Email</label><input id="rMail" type="email"><button class="btn" style="width:100%">Criar Conta Grátis</button></form>`;
+ else $("modalBody").innerHTML=`<h2>Publicar vaga</h2><p class="lead">Taxa de publicação: ${esc(S.fee)} MT por M-Pesa.</p>
+ <form onsubmit="return publishJob(event)"><label>Empresa</label><input id="pCo" required><label>Cargo</label><input id="pTitle" required>
+ <label>Localização</label><input id="pLoc" required><label>Categoria</label><input id="pCat" required>
+ <label>Telefone M-Pesa</label><input id="pPhone" required placeholder="84 XXX XXXX">
+ <button class="btn amber" style="width:100%">Publicar e Pagar ${esc(S.fee)} MT</button></form>`;
+ $("modal").classList.add("open");
+}
+function applyJob(t,c){$("modalBody").innerHTML=`<h2>${esc(t)}</h2><p class="lead">${esc(c)}</p>
+ <form onsubmit="return sendApplication(event,'${esc(t)}','${esc(c)}')"><label>Nome completo</label><input id="aName" required>
+ <label>Telefone / WhatsApp</label><input id="aPhone" required><label>Mensagem</label><textarea id="aMsg" rows="3"></textarea>
+ <button class="btn" style="width:100%">Enviar Candidatura</button></form>`;$("modal").classList.add("open")}
+function closeModal(){$("modal").classList.remove("open")}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+function done(msg){$("modalBody").innerHTML=`<h2>✓ Obrigado!</h2><p class="lead">${msg}</p><button class="btn" style="width:100%" onclick="closeModal()">Fechar</button>`}
+function register(e){e.preventDefault();saveLocal("empregomz_clientes",{nome:$("rName").value,telefone:$("rPhone").value,email:$("rMail").value,data:new Date().toISOString()});done("Conta criada. Já pode candidatar-se às vagas.");return false}
+function sendApplication(e,t,c){e.preventDefault();saveLocal("empregomz_candidaturas",{vaga:t,empresa:c,nome:$("aName").value,telefone:$("aPhone").value,mensagem:$("aMsg").value,estado:"Nova",data:new Date().toISOString()});done("Candidatura enviada para "+esc(c)+". Boa sorte!");return false}
+async function publishJob(e){e.preventDefault();
+ saveLocal("empregomz_publicacoes",{empresa:$("pCo").value,cargo:$("pTitle").value,local:$("pLoc").value,categoria:$("pCat").value,telefone:$("pPhone").value,estado:"Aguardando pagamento",data:new Date().toISOString()});
+ try{const r=await fetch("/api/checkout-stk",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:$("pPhone").value,amount:S.fee,description:"Publicação de vaga EmpregoMZ"})});
+ const j=await r.json().catch(()=>({}));done(esc(j.message||"Pedido registado. Confirme o pagamento no telemóvel."));}
+ catch(err){done("Pedido registado. Vamos confirmar o pagamento consigo pelo WhatsApp.")}
+ return false}
+function toggleChat(){$("chatbox").classList.toggle("open");drawChat()}
+function drawChat(){const a=JSON.parse(localStorage.getItem("empregomz_chat")||"[]");
+ $("msgs").innerHTML=`<div class="msg">Olá! Como podemos ajudar?</div>`+a.map(m=>`<div class="msg" style="background:${m.de==="loja"?"#fef3c7":"#f0fdf4"}">${esc(m.texto)}</div>`).join("")}
+function sendChat(e){e.preventDefault();const v=$("chatInput").value.trim();if(!v)return false;
+ saveLocal("empregomz_chat",{de:"cliente",texto:v,data:new Date().toISOString()});$("chatInput").value="";drawChat();return false}
+render();
+</script></body></html>
